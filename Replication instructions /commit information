@@ -1,0 +1,44 @@
+Repository: https://github.com/sdreseco-bit/Global-Spillover
+Commit / tag: `main` (recommended: create a freeze tag `v1.0-nism2027` after upload)
+Environment
+Python 3.11.9 (Windows 10/11 or Linux/macOS). Install all dependencies:
+```
+pip install -r requirements.txt
+```
+Pinned versions: pandas 3.0.2, numpy 2.4.4, scipy 1.17.1, statsmodels 0.14.6, scikit-learn 1.9.0, arch 9.0.0, python-docx, ftfy, yfinance, fredapi.
+Two free API keys required. Copy `.env.example` to `.env` and fill in:
+- `FRED_API_KEY` — https://fred.stlouisfed.org/docs/api/fred/ (free)
+- `AV_API_KEY` — https://www.alphavantage.co (free tier, 25 calls/day)
+FRED also works without a key via its public fredgraph.csv endpoint; `fetch.py` falls back automatically.
+Execution steps — run from the repository root in order
+```
+# 1. Download raw data (~10 min, rate-limited)
+python fetch.py
+# 2. Build the daily panel (2005–2026, ~5,700 obs)
+python build_panel.py
+# 3. Full 14-step estimation pipeline at headline lag
+set STRESS_LAG=3   # Windows; use export STRESS_LAG=3 on Linux/macOS
+python "perplexity codes/global_spillovers_research_code/src/run_all.py"
+# 4. Sensitivity runs at lag 0 and lag 5
+set STRESS_LAG=0
+python "perplexity codes/global_spillovers_research_code/src/run_all.py"
+set STRESS_LAG=5
+python "perplexity codes/global_spillovers_research_code/src/run_all.py"
+set STRESS_LAG=3
+python "perplexity codes/global_spillovers_research_code/src/build_sensitivity.py"
+# 5. Validate — must print 6 PASS / 0 FAIL
+python "perplexity codes/global_spillovers_research_code/src/test_package.py"
+# 6. Compile the Word annexure (32 tables, 8 figures)
+python make_annexure_v2.py
+```
+Expected runtime: 15–30 minutes on a quad-core laptop. No GPU required. Random seed: `SEED = 42` (set in `rconfig.py`; controls all RF/GBM/bootstrap draws).
+**Frozen results without running the pipeline**
+All 29 headline result CSVs are committed in `outputs/tables/lag3/`. Reviewers can inspect every paper table without executing the pipeline. Key files:
+- `lag3/14_hypothesis_scorecard.csv` — H1–H6 verdicts
+- `lag3/12i_three_specs.csv` — DM/CW for H5 (n=2,090; n_stress=274)
+- `lag3/09b_connectedness_by_period.csv` — sub-period connectedness
+- `lag3/09g_bootstrap_ci_by_window.csv` — bootstrap 95% CIs
+- `lag3/13a_var_backtest.csv` — H6 VaR backtest
+**Main script:** `perplexity codes/global_spillovers_research_code/src/run_all.py`
+**Annexure compiler:** `make_annexure_v2.py`
+**Data sources:** FRED (public API), Yahoo Finance (yfinance), Alpha Vantage (crypto). No proprietary data. Full provenance in `docs/DATA_PROVENANCE.md`.
