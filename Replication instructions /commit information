@@ -39,6 +39,6 @@ All 29 headline result CSVs are committed in `outputs/tables/lag3/`. Reviewers c
 - `lag3/09b_connectedness_by_period.csv` — sub-period connectedness
 - `lag3/09g_bootstrap_ci_by_window.csv` — bootstrap 95% CIs
 - `lag3/13a_var_backtest.csv` — H6 VaR backtest
-**Main script:** `perplexity codes/global_spillovers_research_code/src/run_all.py`
-**Annexure compiler:** `make_annexure_v2.py`
-**Data sources:** FRED (public API), Yahoo Finance (yfinance), Alpha Vantage (crypto). No proprietary data. Full provenance in `docs/DATA_PROVENANCE.md`.
+Main script: `perplexity codes/global_spillovers_research_code/src/run_all.py`
+Annexure compiler: `make_annexure_v2.py`
+Data sources: FRED (public API), Yahoo Finance (yfinance), Alpha Vantage (crypto). No proprietary data. Full provenance in `docs/DATA_PROVENANCE.md`.
