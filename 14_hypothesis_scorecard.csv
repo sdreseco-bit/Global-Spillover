@@ -1,7 +1,7 @@
-﻿_lag,hypothesis,evidence,verdict
-3,H1 global factor moves Indian returns,p=4.255e-07,supported
-3,H2 stronger under high stress,p(GFCxS)=0.6722,not supported
-3,"H3 India net receiver, deeper in crises","India net by period: 2007-09_to_2012: -4.2, 2013-2019: -0.4, 2020-2021: 5.1, 2022-: -11.3; full-sample CI [-11.1, 2.3] (B=500, block=20) includes zero; positive net in: 2020-2021, taper_2013",approximately balanced net receiver (CI includes zero; period-dependent sign); not deeper in every crisis
-3,H4 long-run integration weaker after 2020,"Johansen rank pre=0, post=0",untested -- no cointegration found in either period
-3,H5 past-only global factor improves volatility forecasts,"log-MSE HAR-X DM=-2.49 (p=0.013), CW=4.84 (p=6.6e-07); QLIKE HAR-X DM=-0.92 (p=0.36); RF/GBM log DM=2.32/2.39 (positive = worse than HAR); GJR-GARCH level-MSE DM=-0.97; n_stress=274, calm DM=-2.74, stress DM=-0.97 (p=0.33)",supported on log-MSE only; not on QLIKE; ML not shown to help
-3,H6 regime-aware VaR improves coverage,"1%: static=0.0094(Kup p=0.719), regime=0.0102(Kup p=0.890); 5%: static=0.0439(Kup p=0.080), regime=0.0447(Kup p=0.129)",not statistically distinguishable
+﻿hypothesis,evidence,verdict
+H1 global factor moves Indian returns,p=4.255e-07,supported
+H2 stronger under high stress,p(GFCxS)=0.6722,not supported
+"H3 India net receiver, deeper in crises","India net by period: 2007-09_to_2012: -4.2, 2013-2019: -0.4, 2020-2021: 5.1, 2022-: -11.3; full-sample CI [-11.1, 2.3] (B=500, block=20) includes zero; positive net in: 2020-2021, taper_2013",approximately balanced net receiver (CI includes zero; period-dependent sign); not deeper in every crisis
+H4 long-run integration weaker after 2020,"Johansen rank pre=0, post=0",untested -- no cointegration found in either period
+H5 past-only global factor improves volatility forecasts,"log-MSE HAR-X DM=-2.49 (p=0.013), CW=4.84 (p=6.6e-07); QLIKE HAR-X DM=-0.92 (p=0.36); RF/GBM log DM=2.32/2.39 (positive = worse than HAR); GJR-GARCH level-MSE DM=-0.97; n_stress=274, calm DM=-2.74, stress DM=-0.97 (p=0.33)",supported on log-MSE only; not on QLIKE; ML not shown to help
+H6 regime-aware VaR improves coverage,"1%: static=0.0094(Kup p=0.719), regime=0.0102(Kup p=0.890); 5%: static=0.0439(Kup p=0.080), regime=0.0447(Kup p=0.129)",not statistically distinguishable
