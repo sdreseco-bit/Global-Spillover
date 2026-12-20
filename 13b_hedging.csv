@@ -1,0 +1,5 @@
+strategy,variance,variance_reduction,n,evaluation
+unhedged,1.4851880880027595,0.0,4335,n/a
+static_OLS,1.2436364546712835,0.16264043273893214,4335,in-sample
+rolling_252,1.239281843076128,0.16557245975310741,4335,pseudo-OOS (lagged window)
+DCC_GARCH,1.2496180690234244,0.15861291972528757,4335,quasi-OOS (lagged ratio; in-sample params)
